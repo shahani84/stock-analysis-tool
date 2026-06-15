@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Analysis Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">📊 Stock Analysis Dashboard</h1>
+                <p class="subtitle">AI-Powered Investment Analysis & Recommendations</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="tickerInput" 
+                    placeholder="Enter stock ticker (e.g., AAPL, GOOGL, MSFT)" 
+                    class="ticker-input"
+                    autocomplete="off"
+                >
+                <button id="analyzeBtn" class="analyze-btn">Analyze</button>
+                <div id="loadingSpinner" class="spinner hidden"></div>
+            </div>
+            <div id="errorMessage" class="error-message hidden"></div>
+        </section>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="main-content hidden">
+            <!-- Stock Overview Card -->
+            <section class="card stock-overview">
+                <h2>Stock Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Ticker:</span>
+                        <span id="ticker" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Current Price:</span>
+                        <span id="price" class="value price-highlight">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Change:</span>
+                        <span id="change" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Volume:</span>
+                        <span id="volume" class="value">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendation Card -->
+            <section class="card recommendation-card" id="recommendationCard">
+                <h2>Investment Recommendation</h2>
+                <div class="recommendation-container">
+                    <div id="recommendationRating" class="recommendation-rating"></div>
+                    <div class="recommendation-details">
+                        <div class="detail-item">
+                            <span class="label">Recommendation:</span>
+                            <span id="recommendation" class="value recommendation-value">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Outlook:</span>
+                            <div id="outlook" class="outlook-container">
+                                <span class="outlook-value">-</span>
+                                <span class="confidence-badge">-</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Explanation:</span>
+                            <p id="explanation" class="explanation-text">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Key Factors:</span>
+                            <ul id="keyFactors" class="key-factors-list"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="disclaimer">
+                    ⚠️ <strong>Disclaimer:</strong> This analysis is for educational purposes only and should not be considered financial advice. Always conduct your own research and consult a financial advisor before making investment decisions.
+                </div>
+            </section>
+
+            <!-- Technical Analysis Card -->
+            <section class="card technical-analysis">
+                <h2>Technical Analysis</h2>
+                <div class="analysis-grid">
+                    <div class="indicator">
+                        <h3>Moving Averages</h3>
+                        <p id="maSignal" class="signal">-</p>
+                        <div class="indicator-data">
+                            <p>SMA 20: <span id="sma20">-</span></p>
+                            <p>SMA 50: <span id="sma50">-</span></p>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <h3>RSI (Relative Strength Index)</h3>
+                        <p id="rsiValue" class="signal">-</p>
+                        <p class="interpretation" id="rsiInterpretation">-</p>
+                    </div>
+                    <div class="indicator">
+                        <h3>MACD</h3>
+                        <p id="macdSignal" class="signal">-</p>
+                        <div class="indicator-data">
+                            <p>MACD: <span id="macdValue">-</span></p>
+                            <p>Signal: <span id="macdSignalValue">-</span></p>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <h3>Bollinger Bands</h3>
+                        <p id="bbSignal" class="signal">-</p>
+                        <div class="indicator-data">
+                            <p>Upper: <span id="bbUpper">-</span></p>
+                            <p>Middle: <span id="bbMiddle">-</span></p>
+                            <p>Lower: <span id="bbLower">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fundamental Analysis Card -->
+            <section class="card fundamental-analysis">
+                <h2>Fundamental Analysis</h2>
+                <div class="analysis-grid">
+                    <div class="fundamental-item">
+                        <h3>Valuation</h3>
+                        <div class="data-row">
+                            <span class="label">Company:</span>
+                            <span id="companyName">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Sector:</span>
+                            <span id="sector">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">P/E Ratio:</span>
+                            <span id="peRatio">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">EPS:</span>
+                            <span id="eps">-</span>
+                        </div>
+                    </div>
+                    <div class="fundamental-item">
+                        <h3>Growth & Risk</h3>
+                        <div class="data-row">
+                            <span class="label">Market Cap:</span>
+                            <span id="marketCap">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Beta:</span>
+                            <span id="beta">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Risk Level:</span>
+                            <span id="riskLevel" class="risk-badge">-</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">Dividend Yield:</span>
+                            <span id="dividendYield">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sentiment Analysis Card -->
+            <section class="card sentiment-analysis">
+                <h2>Sentiment Analysis</h2>
+                <div class="sentiment-overview">
+                    <div class="sentiment-stat">
+                        <span class="label">Overall Sentiment:</span>
+                        <span id="overallSentiment" class="sentiment-badge">-</span>
+                    </div>
+                    <div class="sentiment-stat">
+                        <span class="label">Sentiment Score:</span>
+                        <span id="sentimentScore">-</span>
+                    </div>
+                    <div class="sentiment-stat">
+                        <span class="label">Articles Analyzed:</span>
+                        <span id="articlesCount">-</span>
+                    </div>
+                </div>
+                <div class="sentiment-distribution">
+                    <div class="distribution-item">
+                        <div class="sentiment-bar positive">
+                            <span id="positiveCount">0%</span>
+                        </div>
+                        <p>Positive</p>
+                    </div>
+                    <div class="distribution-item">
+                        <div class="sentiment-bar neutral">
+                            <span id="neutralCount">0%</span>
+                        </div>
+                        <p>Neutral</p>
+                    </div>
+                    <div class="distribution-item">
+                        <div class="sentiment-bar negative">
+                            <span id="negativeCount">0%</span>
+                        </div>
+                        <p>Negative</p>
+                    </div>
+                </div>
+                <div id="articlesContainer" class="articles-container"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Stock Analysis Tool | Educational Purpose Only | 100% FREE APIs</p>
+        </footer>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# Cache and data
+data/cache.json
+*.pyc
+.pytest_cache/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+logs/
